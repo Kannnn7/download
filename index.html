@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#140508">
+  <title>To my wife, Anna — Christmas 2026 Gift</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Reset
+       ========================================================================== */
+    :root {
+      --bg-deep: #100306;
+      --bg-mid: #27090f;
+      --bg-outer: #140508;
+      --glass-bg: rgba(255, 240, 232, 0.035);
+      --glass-bg-hover: rgba(255, 240, 232, 0.06);
+      --glass-border: rgba(232, 200, 145, 0.18);
+      --glass-border-strong: rgba(232, 200, 145, 0.34);
+      --crimson-top: #a81d29;
+      --crimson-bottom: #7c111b;
+      --cream: #f7eee0;
+      --gold: #dfc089;
+      --rose-gray: #cbb4b0;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--cream);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 0%, #3a0d16 0%, transparent 65%),
+        radial-gradient(circle at 50% 18%, var(--bg-mid) 0%, var(--bg-outer) 52%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+    }
+
+    /* Full-screen falling snow canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    #snow-canvas.snow-hidden {
+      opacity: 0;
+    }
+
+    /* Main centered container */
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 56px;
+    }
+
+    /* ==========================================================================
+       1. Minimal Top Bar
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 12px;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-gray);
+    }
+
+    .date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      box-shadow: 0 0 10px rgba(223, 192, 137, 0.75);
+      flex-shrink: 0;
+    }
+
+    .snow-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    .snow-toggle:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+
+    .snow-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .snow-toggle.is-off {
+      color: var(--rose-gray);
+      opacity: 0.6;
+    }
+
+    /* ==========================================================================
+       2. Hero Download Section
+       ========================================================================== */
+    .hero {
+      text-align: center;
+      padding: 36px 8px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .icon-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    /* Warm subtle lantern glow behind icon */
+    .icon-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 29, 41, 0.36) 0%, rgba(223, 192, 137, 0.14) 38%, transparent 70%);
+      pointer-events: none;
+      filter: blur(10px);
+    }
+
+    .app-icon-btn {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-radius: 26px;
+      cursor: pointer;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(232, 200, 145, 0.28),
+        0 0 36px rgba(168, 29, 41, 0.28);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .app-icon-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(232, 200, 145, 0.45),
+        0 0 46px rgba(223, 192, 137, 0.22);
+    }
+
+    .app-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .app-icon-btn img {
+      width: 116px;
+      height: 116px;
+      display: block;
+      border-radius: 26px;
+      object-fit: cover;
+    }
+
+    /* Easter egg floating burst particle */
+    .burst-particle {
+      position: absolute;
+      pointer-events: none;
+      left: 50%;
+      top: 50%;
+      z-index: 10;
+      animation: burstFloat 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFloat {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+      }
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 8.5vw, 4.1rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      max-width: 490px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--rose-gray);
+      margin-bottom: 32px;
+    }
+
+    /* Primary Crimson Download CTA */
+    .download-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 56px;
+      padding: 0 34px;
+      border-radius: 9999px;
+      text-decoration: none;
+      color: var(--cream);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, var(--crimson-top) 0%, var(--crimson-bottom) 100%);
+      border: 1px solid rgba(232, 200, 145, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.36),
+        0 14px 32px rgba(0, 0, 0, 0.48),
+        0 6px 22px rgba(168, 29, 41, 0.36);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.48),
+        0 18px 38px rgba(0, 0, 0, 0.54),
+        0 8px 28px rgba(168, 29, 41, 0.48);
+    }
+
+    .download-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .download-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .cta-subnote {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: rgba(203, 180, 176, 0.78);
+    }
+
+    /* Secondary links row */
+    .secondary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .quiet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      padding: 6px 8px;
+      border-radius: 9999px;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .quiet-link:hover {
+      background: rgba(223, 192, 137, 0.08);
+    }
+
+    .quiet-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Compact metadata pill bar */
+    .meta-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      margin-top: 28px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.76rem;
+      color: var(--rose-gray);
+      letter-spacing: 0.02em;
+    }
+
+    .meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(223, 192, 137, 0.55);
+    }
+
+    /* ==========================================================================
+       Section Headers
+       ========================================================================== */
+    .section {
+      margin-top: 56px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 5vw, 2.35rem);
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    /* ==========================================================================
+       3. What's Inside (2x2 Bento Grid)
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(223, 192, 137, 0.08);
+      border: 1px solid rgba(232, 200, 145, 0.2);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .card-text {
+      font-size: 0.88rem;
+      color: var(--rose-gray);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       4. How to Install (3-Step Layout)
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1;
+      color: rgba(223, 192, 137, 0.36);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .install-note {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: rgba(223, 192, 137, 0.05);
+      border: 1px solid rgba(232, 200, 145, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.84rem;
+      color: var(--rose-gray);
+      line-height: 1.55;
+    }
+
+    .install-note svg {
+      width: 19px;
+      height: 19px;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       5. Soft Sign-off Footer
+       ========================================================================== */
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      padding-bottom: 12px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 26px;
+      color: rgba(223, 192, 137, 0.6);
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 72px;
+      background: linear-gradient(90deg, transparent, rgba(232, 200, 145, 0.32), transparent);
+    }
+
+    .footer-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      color: var(--cream);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .footer-signoff {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .footer-micro {
+      font-size: 0.75rem;
+      color: rgba(203, 180, 176, 0.62);
+    }
+
+    /* ==========================================================================
+       Toast Notification
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(34, 8, 14, 0.94);
+      border: 1px solid rgba(232, 200, 145, 0.32);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--cream);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      color: var(--rose-gray);
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .toast-close:hover {
+      color: var(--cream);
+      background: rgba(255, 240, 232, 0.08);
+    }
+
+    /* ==========================================================================
+       Scroll Reveal & Responsive Rules
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 660px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 24px 4px 36px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-card {
+        padding: 20px 18px;
+      }
+
+      .meta-strip {
+        border-radius: 18px;
+        padding: 10px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      #snow-canvas {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight falling snow canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- 1. Minimal Top Bar -->
+    <header class="top-bar">
+      <div class="date-badge">
+        <span class="date-dot" aria-hidden="true"></span>
+        <time id="top-date"></time>
+      </div>
+      <button id="snow-toggle" class="snow-toggle" type="button" aria-label="Toggle falling snow" aria-pressed="true" title="Toggle snow">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          <path d="M10 4l2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 2. Hero Download Section -->
+    <section class="hero" aria-label="Download To my wife, Anna">
+      <div class="icon-stage" id="icon-stage">
+        <div class="icon-glow" aria-hidden="true"></div>
+        <button id="app-icon-btn" class="app-icon-btn" type="button" aria-label="Tap the gift icon for a surprise">
+          <img src="./app-icon.jpeg" alt="Anna's red Christmas gift app icon" width="116" height="116">
+        </button>
+      </div>
+
+      <p class="eyebrow">Christmas 2026 Gift</p>
+      <h1 id="hero-title" class="hero-title">To my wife, Anna</h1>
+      <p class="hero-subtitle">
+        A little snowy Sanctuary holding our 2026 memories, 8 letters, mini-games, and piano studio. Made just for you.
+      </p>
+
+      <!-- Real anchor download CTA populated by APP_CONFIG -->
+      <a id="download-btn" class="download-btn" href="./ToMyWifeAnna.apk" download="ToMyWifeAnna.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download APK</span>
+      </a>
+      <p id="cta-subnote" class="cta-subnote">ToMyWifeAnna.apk · Android</p>
+
+      <div class="secondary-actions">
+        <a href="#how-to-install" class="quiet-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>How to install on Android</span>
+        </a>
+        <button id="copy-link-btn" type="button" class="quiet-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span id="copy-link-label">Copy Link</span>
+        </button>
+      </div>
+
+      <div class="meta-strip" aria-label="App details">
+        <span id="meta-version">v1.0.0</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span id="meta-size">Android APK</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span id="meta-android">Android 8.0+</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>Private &amp; Offline</span>
+      </div>
+    </section>
+
+    <!-- 3. What's Inside -->
+    <section class="section" aria-labelledby="inside-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">What's Inside</p>
+        <h2 id="inside-title" class="section-title">Everything waiting for you</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="glass-card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m2 7 10 6 10-6"/>
+            </svg>
+          </div>
+          <h3 class="card-title">8 Wax-Sealed Letters</h3>
+          <p class="card-text">Our milestone stories, the Grand Christmas Letter, and Open When letters for whenever you need me.</p>
+        </article>
+
+        <article class="glass-card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="4"/>
+              <path d="M8 12h4M10 10v4"/>
+              <circle cx="15.5" cy="11" r="0.8" fill="currentColor"/>
+              <circle cx="17.5" cy="13" r="0.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Mini-Games &amp; Arcade</h3>
+          <p class="card-text">From our beginning to the end of the year, with a variety of mini-games and arcade experiences.</p>
+        </article>
+
+        <article class="glass-card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Piano &amp; Guqin Studio</h3>
+          <p class="card-text">Play a few quiet notes anytime inside the Sanctuary when you miss me or can't sleep.</p>
+        </article>
+
+        <article class="glass-card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="m21 15-5-5L5 21"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Memory Gallery</h3>
+          <p class="card-text">All our favorite moments from this year in one safe place.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. How to Install -->
+    <section id="how-to-install" class="section" aria-labelledby="install-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Quick Guide</p>
+        <h2 id="install-title" class="section-title">How to install on Android</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="glass-card step-card reveal">
+          <span class="step-num">01</span>
+          <h3 class="card-title">Download the file</h3>
+          <p class="card-text">Tap the Download APK button above and wait for <span class="js-filename">ToMyWifeAnna.apk</span> to finish saving.</p>
+        </article>
+
+        <article class="glass-card step-card reveal">
+          <span class="step-num">02</span>
+          <h3 class="card-title">Allow installing</h3>
+          <p class="card-text">Open the file from your notifications or Downloads folder. If Android asks, tap Settings and allow installs from your browser.</p>
+        </article>
+
+        <article class="glass-card step-card reveal">
+          <span class="step-num">03</span>
+          <h3 class="card-title">Open your gift</h3>
+          <p class="card-text">Tap Install, find the red gift icon on your home screen, and step inside our Sanctuary.</p>
+        </article>
+      </div>
+
+      <div class="install-note reveal" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 14.5s-3.2-2-3.2-4.2A1.8 1.8 0 0 1 12 9.4a1.8 1.8 0 0 1 3.2.9c0 2.2-3.2 4.2-3.2 4.2z"/>
+        </svg>
+        <p>If Google Play Protect shows a warning, that's normal because I built this app privately just for you. Tap More details, then Install anyway.</p>
+      </div>
+    </section>
+
+    <!-- 5. Soft Sign-off Footer -->
+    <footer class="footer reveal">
+      <div class="divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 20.5s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 3.1c0 5.3-7.5 10-7.5 10z"/>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+      <p class="footer-quote">Merry Christmas, my wife. I love you so much. Mas mwa!</p>
+      <p class="footer-signoff">Forever yours, Kohei</p>
+      <p class="footer-micro">Made privately for Anna · 2026</p>
+    </footer>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message">Download started. Check your notifications bar for ToMyWifeAnna.apk.</span>
+    <button id="toast-close" class="toast-close" type="button" aria-label="Dismiss notification">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // APP CONFIGURATION (Edit these values in seconds before uploading)
+    // =========================================================================
+    const APP_CONFIG = {
+      appName: "To my wife, Anna",
+      version: "1.0.0",
+      apkUrl: "https://github.com/Kannnn7/download/releases/download/v1.0.0/ToMyWifeAnna.apk", // Swap with a direct APK URL (e.g., GitHub Releases / Cloudflare R2) or keep the APK file in the same folder
+      fileName: "ToMyWifeAnna.apk",
+      fileSize: "205 MB",
+      minAndroid: "Android 8.0+"
+    };
+
+    // =========================================================================
+    // Populate UI from APP_CONFIG
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        document.getElementById("hero-title").textContent = APP_CONFIG.appName;
+        updateLocalClock();
+        document.getElementById("meta-version").textContent = "v" + APP_CONFIG.version;
+        document.getElementById("meta-size").textContent = APP_CONFIG.fileSize;
+        document.getElementById("meta-android").textContent = APP_CONFIG.minAndroid;
+        document.getElementById("cta-subnote").textContent = APP_CONFIG.fileName + " · " + APP_CONFIG.fileSize;
+
+        const downloadBtn = document.getElementById("download-btn");
+        downloadBtn.setAttribute("href", APP_CONFIG.apkUrl);
+        downloadBtn.setAttribute("download", APP_CONFIG.fileName);
+
+        document.querySelectorAll(".js-filename").forEach((el) => {
+          el.textContent = APP_CONFIG.fileName;
+        });
+
+        downloadBtn.addEventListener("click", () => {
+          showToast("Download started. Check your notifications bar for " + APP_CONFIG.fileName + ".");
+        });
+      } catch (err) {
+        console.error("Error applying APP_CONFIG:", err);
+      }
+
+      initToast();
+      initCopyLink();
+      initIconEasterEgg();
+      initScrollReveal();
+      initSnowfall();
+    });
+
+    function updateLocalClock() {
+      const clock = document.getElementById("top-date");
+      if (!clock) return;
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = new Intl.DateTimeFormat(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      }).format(now);
+      setTimeout(updateLocalClock, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
+    }
+
+    // =========================================================================
+    // Toast Notification Controller
+    // =========================================================================
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.add("is-visible");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 5000);
+    }
+
+    function initToast() {
+      const closeBtn = document.getElementById("toast-close");
+      const toast = document.getElementById("toast");
+      if (closeBtn && toast) {
+        closeBtn.addEventListener("click", () => {
+          toast.classList.remove("is-visible");
+          if (toastTimer) clearTimeout(toastTimer);
+        });
+      }
+    }
+
+    // =========================================================================
+    // Copy Page Link (iFrame-safe fallback using execCommand)
+    // =========================================================================
+    function initCopyLink() {
+      const copyBtn = document.getElementById("copy-link-btn");
+      const copyLabel = document.getElementById("copy-link-label");
+      if (!copyBtn || !copyLabel) return;
+
+      copyBtn.addEventListener("click", () => {
+        const url = window.location.href;
+        let copied = false;
+
+        try {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = url;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (copied) {
+          copyLabel.textContent = "Link copied";
+          showToast("Link copied. Ready to send to Anna.");
+          setTimeout(() => {
+            copyLabel.textContent = "Copy Link";
+          }, 2400);
+        } else {
+          showToast("Could not copy automatically. Please copy the address bar.");
+        }
+      });
+    }
+
+    // =========================================================================
+    // Gift Icon Easter Egg: Floating Hearts & Sparkles Burst
+    // =========================================================================
+    function initIconEasterEgg() {
+      const btn = document.getElementById("app-icon-btn");
+      const stage = document.getElementById("icon-stage");
+      if (!btn || !stage) return;
+
+      const colors = ["#f7eee0", "#dfc089", "#c82d3b", "#ffd7dc"];
+
+      btn.addEventListener("click", () => {
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement("span");
+          particle.className = "burst-particle";
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 62 + Math.random() * 58;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 22;
+          const rot = (Math.random() - 0.5) * 60;
+          const size = 10 + Math.random() * 9;
+          const color = colors[i % colors.length];
+          const isHeart = i % 3 !== 0;
+
+          particle.style.setProperty("--tx", tx.toFixed(1) + "px");
+          particle.style.setProperty("--ty", ty.toFixed(1) + "px");
+          particle.style.setProperty("--rot", rot.toFixed(1) + "deg");
+          particle.style.color = color;
+
+          if (isHeart) {
+            particle.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 3.1c0 5.3-7.5 10-7.5 10z"/></svg>`;
+          } else {
+            particle.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 7.2L21 12l-6.9 2.8L12 22l-2.1-7.2L3 12l6.9-2.8z"/></svg>`;
+          }
+
+          stage.appendChild(particle);
+          setTimeout(() => particle.remove(), 1000);
+        }
+      });
+    }
+
+    // =========================================================================
+    // Gentle Scroll Reveal Transitions
+    // =========================================================================
+    function initScrollReveal() {
+      const items = document.querySelectorAll(".reveal");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-in"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    // =========================================================================
+    // Lightweight Falling Snow Canvas
+    // =========================================================================
+    function initSnowfall() {
+      const canvas = document.getElementById("snow-canvas");
+      const toggleBtn = document.getElementById("snow-toggle");
+      if (!canvas) return;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let snowEnabled = !prefersReduced;
+
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", String(snowEnabled));
+        toggleBtn.classList.toggle("is-off", !snowEnabled);
+        toggleBtn.addEventListener("click", () => {
+          snowEnabled = !snowEnabled;
+          canvas.classList.toggle("snow-hidden", !snowEnabled);
+          toggleBtn.classList.toggle("is-off", !snowEnabled);
+          toggleBtn.setAttribute("aria-pressed", String(snowEnabled));
+        });
+      }
+
+      if (prefersReduced) {
+        canvas.classList.add("snow-hidden");
+        return;
+      }
+
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      function createFlakes() {
+        const count = Math.min(38, Math.max(18, Math.floor(width / 36)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.9 + Math.random() * 1.9,
+          speedY: 0.35 + Math.random() * 0.65,
+          drift: (Math.random() - 0.5) * 0.35,
+          alpha: 0.16 + Math.random() * 0.38
+        }));
+      }
+
+      function draw() {
+        if (snowEnabled) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.y += f.speedY;
+            f.x += f.drift + Math.sin(f.y * 0.012) * 0.18;
+
+            if (f.y > height + 8) {
+              f.y = -8;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 8) f.x = -8;
+            if (f.x < -8) f.x = width + 8;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(247, 238, 224, " + f.alpha + ")";
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      createFlakes();
+      window.addEventListener("resize", () => {
+        resize();
+        createFlakes();
+      });
+      draw();
+    }
+  </script>
+</body>
+</html>
